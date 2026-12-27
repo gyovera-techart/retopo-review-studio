@@ -12,3 +12,6 @@ Save the master file, select a mesh and run export_blender.py in Blender. It exp
 
 ## Privacy and licensing
 The deployed viewer reads selected files locally. Hosting requests are handled by GitHub Pages; no external runtime CDN is used. Three.js is MIT licensed. No license for the original application code is granted here; the repository owner should select a license before offering reuse. No private models or production documents included.
+
+## v0.2.0 — Screen-space annotations
+Enter Annotate mode after framing the model. Draw, add arrows or short text, undo or clear, and export a composited PNG. Camera and display changes are blocked while marks exist. Resizing clears marks to avoid misalignment. Save before rotating the device or leaving the page. Marks are temporary, local, and not attached to mesh vertices. No uploads or accounts.
