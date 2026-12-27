@@ -1,0 +1,13 @@
+vendor/
+site/
+node_modules/
+*.blend
+*.blend1
+*.obj
+*.glb
+review_*.json
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
