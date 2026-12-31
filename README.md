@@ -2,6 +2,12 @@
 
 A mobile-first, local mesh review tool for technical artists. Review topology, UVs and textures, annotate a view and export visual feedback without uploading production assets.
 
+![Retopo Review Studio — desktop and mobile workflow showcase](retopo-review-studio-showcase.png)
+
+*Showcase based on original application captures. Robot head generated with Pixel3D; optimized for mesh review. The model and textures are not distributed with this repository.*
+
+[Launch the live viewer](https://gyovera-techart.github.io/retopo-review-studio/)
+
 ## Quick start
 Download `index.html` and open it in a WebGL 2-capable browser. The standalone build includes Three.js r187 and a synthetic demo; no build or runtime CDN is required. The current interface is in Spanish. On mobile, local HTML handling depends on the browser and file provider.
 
