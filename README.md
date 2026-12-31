@@ -1,17 +1,24 @@
-# Retopo Review Studio — v0.1.1
-A lightweight mobile-first mesh review viewer for technical artists. Three.js r170, WebGL 2, progressive web app. Experimental release; Android and offline behavior not yet validated.
+# Retopo Review Studio — v0.3.1
+
+A mobile-first, local mesh review tool for technical artists. Review topology, UVs and textures, annotate a view and export visual feedback without uploading production assets.
+
+## Quick start
+Download `index.html` and open it in a WebGL 2-capable browser. The standalone build includes Three.js r187 and a synthetic demo; no build or runtime CDN is required. The current interface is in Spanish. On mobile, local HTML handling depends on the browser and file provider.
 
 ## Features
-Local OBJ/JSON import, original polygon edges, orbit/pinch/pan, surface toggle, synthetic demo and PNG capture. No uploads, analytics or accounts. No direct BLEND support. OBJ concave polygons may triangulate incorrectly; Blender JSON exports explicit display triangles. Comparison and annotations are planned, not implemented.
+- Local OBJ and JSON mesh import; original polygon edges and surface display.
+- Orbit, zoom and pan; UV seams and 2D UV layout.
+- Local PNG, JPEG and WebP texture assignment by material group, with alpha cutout.
+- Screen-space pen, arrow and text annotations; PNG capture with marks.
 
-## Deploy
-Upload all files including `.github/workflows/pages.yml` to the main branch. In Settings → Pages select **GitHub Actions** as source (not Deploy from a branch). Run the Deploy viewer to GitHub Pages workflow manually if necessary. The workflow downloads pinned Three.js 0.170.0 from npm and includes its MIT license in the deployed site. No custom credentials required. First online visit is necessary; verify offline after reload. For local testing, obtain the same npm package and copy build/three.module.js into vendor/ before serving over localhost.
+## Architecture
+`index.html` is the original self-contained HTML/CSS/JavaScript source and distribution. Three.js provides WebGL rendering; browser file APIs load user-selected files and canvas handles annotation and capture. The historical Blender exporter writes base-mesh geometry JSON, not UVs or textures; use OBJ with UVs for textured review. The previous PWA implementation is retained in `legacy/v0.2.0/` for reference only and requires its historical Three.js dependency.
 
-## Blender
-Save the master file, select a mesh and run export_blender.py in Blender. It exports base mesh world coordinates converted to Y-up, original faces and edges, and display triangles into a new JSON file. Keep exports private; do not commit them. The viewer does not edit geometry. Limits: 20 MiB, 300k vertices/faces, 1.2M corners; actual mobile performance varies.
+## Deployment
+Enable GitHub Pages with GitHub Actions as the source, then manually run the Deploy standalone viewer workflow. The hosted build is the standalone HTML; offline use is supported by downloading the file, not by a newly validated service worker. Existing installations of the older PWA may need to be removed or their site data cleared before switching versions.
+
+## Validation and limitations
+The owner reports validating v0.3.1 on their equipment. Historical tests exercised geometry parsing and PNG/JPEG/WebP decoding with simulated Android file-provider APIs. The original HTML passed byte-integrity and JavaScript syntax checks. Independent browser rendering was blocked by the test environment's WebGL context failure. No new physical-device or hosted deployment validation is claimed. No direct BLEND import, mesh editing, or persistent mesh-attached annotations. Performance depends on device and mesh complexity.
 
 ## Privacy and licensing
-The deployed viewer reads selected files locally. Hosting requests are handled by GitHub Pages; no external runtime CDN is used. Three.js is MIT licensed. No license for the original application code is granted here; the repository owner should select a license before offering reuse. No private models or production documents included.
-
-## v0.2.0 — Screen-space annotations
-Enter Annotate mode after framing the model. Draw, add arrows or short text, undo or clear, and export a composited PNG. Camera and display changes are blocked while marks exist. Resizing clears marks to avoid misalignment. Save before rotating the device or leaving the page. Marks are temporary, local, and not attached to mesh vertices. No uploads or accounts.
+Selected files are processed locally. No production models, textures or internal test evidence are distributed. The embedded Three.js MIT notice is retained in the HTML. No license for the original application code is granted pending owner selection.

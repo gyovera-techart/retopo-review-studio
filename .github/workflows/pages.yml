@@ -1,7 +1,5 @@
-name: Deploy viewer to GitHub Pages
+name: Deploy standalone viewer
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,17 +16,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Prepare static site
         run: |
-          npm pack three@0.170.0 --ignore-scripts
-          mkdir -p site/vendor
-          tar -xzf three-0.170.0.tgz
-          cp package/build/three.module.js site/vendor/
-          cp package/LICENSE site/vendor/THREE-LICENSE.txt
-          cp index.html app.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png site/
+          mkdir -p site
+          cp index.html site/
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

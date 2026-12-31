@@ -5,6 +5,13 @@ node_modules/
 *.blend1
 *.obj
 *.glb
+*.gltf
+*.fbx
+*.zip
+*.png
+*.jpg
+*.jpeg
+*.webp
 review_*.json
 .env
 .env.*
