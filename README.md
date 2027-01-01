@@ -8,6 +8,16 @@ A mobile-first, local mesh review tool for technical artists. Review topology, U
 
 [Launch the live viewer](https://gyovera-techart.github.io/retopo-review-studio/)
 
+## Video demonstration
+
+See the real application workflow: OBJ import, 3D navigation, quad topology, UV seams and layout, textures, annotations and screenshot export.
+
+[**Download horizontal demonstration (16:9)**](https://github.com/gyovera-techart/retopo-review-studio/releases/download/v0.3.1/Retopo_Review_Studio_Portfolio_16x9.mp4) · [Download vertical demonstration (9:16)](https://github.com/gyovera-techart/retopo-review-studio/releases/download/v0.3.1/Retopo_Review_Studio_Portfolio_9x16.mp4)
+
+[View release assets](https://github.com/gyovera-techart/retopo-review-studio/releases/tag/v0.3.1)
+
+Produced by Vertex AI Studio.
+
 ## Quick start
 Download `index.html` and open it in a WebGL 2-capable browser. The standalone build includes Three.js r187 and a synthetic demo; no build or runtime CDN is required. The current interface is in Spanish. On mobile, local HTML handling depends on the browser and file provider.
 
